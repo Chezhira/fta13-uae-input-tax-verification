@@ -280,6 +280,10 @@ def test_accepting_a_draft_requires_a_named_human():
     with pytest.raises(ValueError):
         d.accept(decided_by="  ", decided_on=AS_OF, conclusion=True)
 
-    c = d.accept(decided_by="A. Reviewer", decided_on=AS_OF, conclusion=False)
+    with pytest.raises(ValueError, match="rationale"):
+        d.accept(decided_by="A. Reviewer", decided_on=AS_OF, conclusion=True)
+    c = d.accept(decided_by="A. Reviewer", decided_on=AS_OF, conclusion=False,
+                 rationale="Evidence incomplete")
+    assert c.rationale == "Evidence incomplete"
     assert c.conclusion is False          # the human overrode the model
     assert c.ai_draft_id == "id1"

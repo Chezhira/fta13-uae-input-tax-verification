@@ -91,10 +91,14 @@ class AIDraft:
         """
         if not decided_by.strip():
             raise ValueError("a named individual must sign off")
+        if not rationale.strip():
+            raise ValueError("explicit reviewer rationale required")
+        if type(conclusion) is not bool:
+            raise ValueError("explicit reviewer decision required")
         return HumanConclusion(
             clause_id=self.clause_id,
             conclusion=conclusion,
-            rationale=rationale or self.rationale,
+            rationale=rationale.strip(),
             decided_by=decided_by,
             decided_on=decided_on,
             ai_draft_id=self.draft_id,
